@@ -24,15 +24,24 @@ Stage 2 is explanatory only: it never changes the Stage-1 score or decision.
 
 ## Reported results (thesis Chapter 4, 1,260-clip held-out test set)
 
-| System | Accuracy | Precision | Recall | F1 | AUC-ROC | Peak VRAM |
-|---|---|---|---|---|---|---|
-| STEAD-VLM | 94.13 | 90.72 | 95.04 | 92.83 | 93.12 | 3.2 GB |
-| Cerberus | 96.50 | 94.90 | 96.43 | 95.66 | 97.20 | 9.1 GB |
-| LAVAD | 84.20 | 78.82 | 82.74 | 80.73 | 86.74 | 8.8 GB |
+| System    | Accuracy | Precision | Recall | F1    | AUC-ROC | Peak VRAM |
+| --------- | -------- | --------- | ------ | ----- | ------- | --------- |
+| STEAD-VLM | 94.13    | 90.72     | 95.04  | 92.83 | 93.12   | 3.2 GB    |
+| Cerberus  | 96.51    | 94.92     | 96.43  | 95.67 | 95.67   | 9.1 GB    |
+| LAVAD     | 84.21    | 78.83     | 82.74  | 80.74 | 86.74   | 8.8 GB    |
 
-The cascade is not the most accurate system (Cerberus is), but uses about 64 % less memory.
-Throughput / latency are reported in the thesis as 28.4 FPS / 35.2 ms per frame; see
-`stead_vlm/metrics.py::latency_summary` for exactly what those units count.
+| System    | Throughput (FPS) | Latency (ms/frame) |
+| --------- | ---------------- | ------------------ |
+| STEAD-VLM | 28.4             | 35.2               |
+| Cerberus  | 39.02            | 25.6               |
+| LAVAD     | 3.2              | 312.5              |
+
+All three systems were measured on the same test partition under the common
+protocol in thesis Section 3.9.1. STEAD-VLM is not the most accurate system
+(Cerberus is), but it peaks at 3.2 GB, about 65% less memory than Cerberus
+and 64% less than LAVAD. The MobileVLM stage is triggered for 38.7% of clips
+at θ = 0.65, above the 10–20% design target.
+
 The local CCTV data, labels and captions are **not** released (privacy / store agreements).
 
 ## Repository layout
